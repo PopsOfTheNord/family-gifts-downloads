@@ -304,9 +304,12 @@
 
     .invite-steps { display: grid; gap: 16px; margin-top: 12px; }
     .step-box { padding: 14px 16px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); }
+    .step-box.primary-step { border: 2px solid var(--accent-border); }
+    .step-box.fallback-step { background: var(--bg); }
     .step-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 4px; }
     .step-box h3 { margin: 0 0 6px; font-size: 1.02rem; }
     .step-box p { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
+    .invite-dl-meta { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
     .qr-panel { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
     .qr-frame { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; flex-shrink: 0; }
     .qr-frame svg { display: block; width: 140px; height: 140px; }
@@ -391,30 +394,34 @@
       <section id="invite-section" class="card invite-hero hidden">
         <h2 id="invite-heading">You've been invited to Family Gifts!</h2>
         <p class="subtitle" id="invite-subtitle">
-          Follow these two quick steps to install the app and join your family group.
+          Download and install Family Gifts below — when you open it, it will connect automatically.
         </p>
 
         <div class="invite-steps">
-          <div class="step-box">
-            <div class="step-label">Step 1</div>
-            <h3>Download &amp; install Family Gifts</h3>
-            <p>
-              Pick your device below (your platform is highlighted). After installing, come right
-              back to this browser tab for Step 2.
-            </p>
-            <a href="#get" class="btn-secondary" data-scroll>Jump to Downloads &darr;</a>
-          </div>
-
-          <div class="step-box">
-            <div class="step-label">Step 2</div>
-            <h3 id="invite-step2-title">Open &amp; join your family</h3>
-            <p>
-              Once installed, tap the button below to launch Family Gifts and join automatically.
-              If your browser doesn't open the app, tap <strong>Copy Invite Link</strong>, open
-              Family Gifts, and paste it into <strong>Join via Family Invite</strong>.
+          <div class="step-box primary-step">
+            <div class="step-label" id="invite-primary-label">One-step setup</div>
+            <h3 id="invite-primary-title">Download &amp; connect automatically</h3>
+            <p id="invite-primary-desc">
+              Tap the button below to download Family Gifts. Once installed, just open the app —
+              you'll be connected right away with nothing to type or paste.
             </p>
             <div class="btn-row">
-              <a id="btn-open-invite" class="btn" href="#">Open &amp; Join in Family Gifts</a>
+              <a id="btn-invite-download" class="btn big hidden" href="#">Download &amp; Join</a>
+              <a href="#get" id="btn-jump-downloads" class="btn-secondary" data-scroll>Jump to Downloads &darr;</a>
+            </div>
+            <div id="invite-dl-meta" class="invite-dl-meta hidden"></div>
+            <div id="invite-download-status" class="banner ok hidden" style="margin-top:12px; margin-bottom:0;"></div>
+          </div>
+
+          <div class="step-box fallback-step">
+            <h3 id="invite-step2-title">Already installed, or didn't connect automatically?</h3>
+            <p id="invite-fallback-desc">
+              If Family Gifts is already installed or didn't connect automatically, tap
+              <strong>Open &amp; Join</strong> or copy your invite link and paste it into
+              <strong>Join via Family Invite</strong>.
+            </p>
+            <div class="btn-row">
+              <a id="btn-open-invite" class="btn-secondary" href="#">Open &amp; Join in Family Gifts</a>
               <button type="button" id="btn-copy-invite" class="btn-secondary">Copy Invite Link</button>
             </div>
             <div id="invite-copy-status" class="status-msg" style="margin-top:8px;"></div>
@@ -749,8 +756,8 @@
                 (one-time prompt because Family Gifts is distributed directly, outside Google Play).
               </li>
               <li>
-                Open Family Gifts and either tap <strong>Create Family Vault</strong> (to start your
-                own family group) or return to your invite link to join an existing family.
+                Open Family Gifts — if you came from an invite link, it connects automatically;
+                otherwise tap <strong>Create Family Vault</strong> to start your own family group.
               </li>
               <li>
                 <strong>Updating later:</strong> download the new APK and tap <strong>Update</strong>
@@ -769,7 +776,8 @@
                 indie apps without a commercial signing certificate).
               </li>
               <li>
-                Open Family Gifts to start a new family vault or paste/open your family invite.
+                Open Family Gifts — if you came from an invite link, it connects automatically;
+                otherwise start a new family vault or paste your family invite.
               </li>
             </ol>
           </details>
@@ -874,7 +882,15 @@
         inviteSection: document.getElementById("invite-section"),
         inviteHeading: document.getElementById("invite-heading"),
         inviteSubtitle: document.getElementById("invite-subtitle"),
+        invitePrimaryLabel: document.getElementById("invite-primary-label"),
+        invitePrimaryTitle: document.getElementById("invite-primary-title"),
+        invitePrimaryDesc: document.getElementById("invite-primary-desc"),
+        btnInviteDownload: document.getElementById("btn-invite-download"),
+        btnJumpDownloads: document.getElementById("btn-jump-downloads"),
+        inviteDlMeta: document.getElementById("invite-dl-meta"),
+        inviteDownloadStatus: document.getElementById("invite-download-status"),
         inviteStep2Title: document.getElementById("invite-step2-title"),
+        inviteFallbackDesc: document.getElementById("invite-fallback-desc"),
         btnOpenInvite: document.getElementById("btn-open-invite"),
         btnCopyInvite: document.getElementById("btn-copy-invite"),
         inviteCopyStatus: document.getElementById("invite-copy-status"),
@@ -1061,19 +1077,111 @@
         if (!hash) return null;
 
         let rawToken = null;
-        if (hash.startsWith("invite=")) {
-          rawToken = decodeURIComponent(hash.slice("invite=".length).split("&")[0]);
-        } else if (hash.startsWith(INVITE_PREFIX)) {
-          rawToken = hash;
+        let isDeviceLink = false;
+        if (hash.startsWith(INVITE_PREFIX)) {
+          rawToken = hash.split("&")[0];
         } else {
           const params = new URLSearchParams(hash);
           if (params.has("invite")) {
             rawToken = params.get("invite");
           }
+          const linkFlag = (params.get("link") || "").trim().toLowerCase();
+          isDeviceLink = linkFlag === "1" || linkFlag === "true";
         }
 
         if (!rawToken) return null;
-        return decodeInviteToken(rawToken);
+        const decoded = decodeInviteToken(rawToken);
+        decoded.isDeviceLink = isDeviceLink;
+        return decoded;
+      }
+
+      function copyTextSyncFallback(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return Boolean(ok);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function copyInviteHandoff(uri) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(uri);
+            return true;
+          } catch (_) {}
+        }
+        return copyTextSyncFallback(uri);
+      }
+
+      function handleInviteDownloadClick(invite) {
+        if (!invite) return;
+        const name = invite.targetPersonName;
+        const actionText = invite.isDeviceLink
+          ? "link this device as " + name
+          : "connect you as " + name;
+        copyInviteHandoff(invite.uri).then((copied) => {
+          if (copied) {
+            els.inviteDownloadStatus.className = "banner ok";
+            els.inviteDownloadStatus.textContent =
+              "Download started! Install and open Family Gifts — it will automatically " +
+              actionText +
+              ".";
+          } else {
+            els.inviteDownloadStatus.className = "banner warn";
+            els.inviteDownloadStatus.textContent =
+              "Download started! After installing, come back to this tab and use Copy Invite Link" +
+              (state.platform === "android" ? " or Open & Join" : "") +
+              " below.";
+          }
+          els.inviteDownloadStatus.classList.remove("hidden");
+        });
+      }
+
+      function updateInvitePrimaryDownload() {
+        if (!state.invite) return;
+        const list = (state.releases && Array.isArray(state.releases.downloads))
+          ? state.releases.downloads
+          : [];
+        const match = list.find((item) => item.platform === state.platform) || null;
+        if (!match) {
+          els.btnInviteDownload.classList.add("hidden");
+          els.inviteDlMeta.classList.add("hidden");
+          if (state.platform === "ios" || state.platform === "macos") {
+            els.invitePrimaryTitle.textContent = "Install on Android, Windows, or Linux";
+            els.invitePrimaryDesc.textContent =
+              platformLabel(state.platform) +
+              " versions aren't available yet. Pick an installer below or scan the QR code with an Android phone.";
+          }
+          return;
+        }
+
+        const label = state.invite.isDeviceLink
+          ? "Download & Link Device"
+          : "Download & Join as " + state.invite.targetPersonName;
+        els.btnInviteDownload.textContent = label + " (" + (match.badge || platformLabel(state.platform)) + ")";
+        els.btnInviteDownload.href = match.url;
+        els.btnInviteDownload.setAttribute("download", match.filename || "");
+        els.btnInviteDownload.onclick = () => {
+          handleInviteDownloadClick(state.invite);
+        };
+        els.btnInviteDownload.classList.remove("hidden");
+
+        const metaParts = [match.title];
+        if (match.version) metaParts.push("v" + match.version);
+        if (match.sizeLabel) metaParts.push(match.sizeLabel);
+        els.inviteDlMeta.textContent = metaParts.join(" \u00b7 ");
+        els.inviteDlMeta.classList.remove("hidden");
+        els.btnJumpDownloads.textContent = "All platforms \u2193";
       }
 
       async function sha256Hex(text) {
@@ -1128,24 +1236,51 @@
 
       function renderInviteMode(invite) {
         els.inviteSection.classList.remove("hidden");
-        els.inviteHeading.textContent = "Welcome, " + invite.targetPersonName + "!";
-        els.inviteSubtitle.textContent =
-          "You've been invited to join a Family Gifts group as " + invite.targetPersonName + ".";
-        els.inviteStep2Title.textContent = "Open & join as " + invite.targetPersonName;
-        els.btnOpenInvite.textContent = "Open & Join as " + invite.targetPersonName;
+        const name = invite.targetPersonName;
+        if (invite.isDeviceLink) {
+          els.inviteHeading.textContent = "Link this device as " + name;
+          els.inviteSubtitle.textContent =
+            "Download and install Family Gifts — when you open it, this device will connect to your profile automatically.";
+          els.invitePrimaryLabel.textContent = "One-step device link";
+          els.invitePrimaryTitle.textContent = "Download & link automatically";
+          els.invitePrimaryDesc.textContent =
+            "Tap below to download Family Gifts. Once installed, just open the app — your profile and family list will connect right away.";
+          els.btnOpenInvite.textContent = "Open & Link as " + name;
+        } else {
+          els.inviteHeading.textContent = "Welcome, " + name + "!";
+          els.inviteSubtitle.textContent =
+            "You've been invited to join a Family Gifts group as " + name + ".";
+          els.invitePrimaryLabel.textContent = "One-step setup";
+          els.invitePrimaryTitle.textContent = "Download & connect automatically";
+          els.invitePrimaryDesc.textContent =
+            "Tap below to download Family Gifts. Once installed, just open the app — it will join your family group right away.";
+          els.btnOpenInvite.textContent = "Open & Join as " + name;
+        }
+
+        els.inviteStep2Title.textContent = "Already installed, or didn't connect automatically?";
         els.btnOpenInvite.href = invite.uri;
+        // Desktop gifts:// deep links are deferred (see docs/DEFERRED_FEATURES.md #1); show direct app launch on Android only.
+        if (state.platform === "android") {
+          els.btnOpenInvite.classList.remove("hidden");
+          els.inviteFallbackDesc.textContent =
+            "Tap Open & Join below, or tap Copy Invite Link and paste it into Join via Family Invite inside the app.";
+        } else {
+          els.btnOpenInvite.classList.add("hidden");
+          els.inviteFallbackDesc.textContent =
+            "Tap Copy Invite Link below, open Family Gifts, and paste it into Join via Family Invite.";
+        }
 
         els.btnCopyInvite.onclick = async () => {
           els.inviteCopyStatus.className = "status-msg";
-          try {
-            await navigator.clipboard.writeText(invite.uri);
+          const copied = await copyInviteHandoff(invite.uri);
+          if (copied) {
             els.inviteCopyStatus.className = "status-msg status-ok";
             els.inviteCopyStatus.textContent =
-              "Invite link copied! Open Family Gifts and paste it into Join via Family Invite.";
-          } catch (_) {
+              "Invite link copied! Open Family Gifts — or paste it into Join via Family Invite.";
+          } else {
             els.inviteCopyStatus.className = "status-msg status-err";
             els.inviteCopyStatus.textContent =
-              "Could not copy automatically. Long-press the 'Open & Join' button and copy link address.";
+              "Could not copy automatically. Ask the sender to resend the invite message so you can paste it.";
           }
         };
 
@@ -1268,11 +1403,18 @@
           link.href = item.url;
           link.setAttribute("download", item.filename || "");
           link.textContent = "Download";
+          if (state.invite) {
+            link.addEventListener("click", () => {
+              handleInviteDownloadClick(state.invite);
+            });
+          }
 
           card.appendChild(meta);
           card.appendChild(link);
           els.downloadsGrid.appendChild(card);
         }
+
+        updateInvitePrimaryDownload();
 
         const saved = getSavedUnlock();
         if (!state.invite && state.config.requireGate && saved) {
