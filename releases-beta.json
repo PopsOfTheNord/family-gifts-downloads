@@ -4,7 +4,7 @@
   "version": "0.1.6",
   "minSupportedVersion": "0.1.0",
   "notes": [],
-  "updatedAt": "2026-11-28T16:15:56Z",
+  "updatedAt": "2026-11-28T16:38:11Z",
   "repo": "PopsOfTheNord/family-gifts-downloads",
   "statsEndpoint": "",
   "downloads": [
@@ -16,9 +16,9 @@
       "badge": "APK",
       "filename": "Family-Gifts-0.1.6-android-arm64.apk",
       "version": "0.1.6",
-      "sizeBytes": 40707913,
-      "sizeLabel": "38.8 MB",
-      "sha256": "c982f9daae1c98244c2f0e3caf09bc14f9a86cd044bf6d5b95a0af64b8c91872",
+      "sizeBytes": 40757065,
+      "sizeLabel": "38.9 MB",
+      "sha256": "3838dae231046aa60f32a81f8b09b49724790b8d324e3d77cad4ee0093955d1c",
       "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-android-arm64.apk"
     },
     {
@@ -29,9 +29,9 @@
       "badge": "EXE",
       "filename": "Family-Gifts-0.1.6-windows-x64-setup.exe",
       "version": "0.1.6",
-      "sizeBytes": 7432328,
+      "sizeBytes": 7430873,
       "sizeLabel": "7.1 MB",
-      "sha256": "31f4b20bfc70afac5c725c17021b17b3d76b2ace07b1df8e57364075bbfc25c2",
+      "sha256": "587004eacd04bded0cfcc7233fc4821bdb6933fd8417ea4d1b6a9a0a3e3c2df6",
       "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-windows-x64-setup.exe"
     },
     {
@@ -42,9 +42,9 @@
       "badge": "DEB",
       "filename": "Family-Gifts-0.1.6-linux-amd64.deb",
       "version": "0.1.6",
-      "sizeBytes": 14953874,
+      "sizeBytes": 14974552,
       "sizeLabel": "14.3 MB",
-      "sha256": "3063da046447273363ea6be576b57efc4999f73e8d8ce3889d69d6638c1f30ec",
+      "sha256": "1bc23b11db0d94a822e85ee0dcfcf100a4239be44e6c726b4a43a04c0e436425",
       "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-linux-amd64.deb"
     },
     {
@@ -55,11 +55,11 @@
       "badge": "AppImage",
       "filename": "Family-Gifts-0.1.6-linux-amd64.AppImage",
       "version": "0.1.6",
-      "sizeBytes": 97495544,
+      "sizeBytes": 97507832,
       "sizeLabel": "93.0 MB",
-      "sha256": "9f583e72fb7bdc93e54b6e27e9a3695786dc29b994abf0ae2feb23d1d20eee5c",
+      "sha256": "e6579a8eab1228b388e3b9b44275a7303a673585834accc91cfe52b87ab0250d",
       "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-linux-amd64.AppImage"
     }
   ],
-  "signature": "7/bkfSN8Z3hJntkIft5LSVJC+oUOV212+SPcBPfqZNaJzAhXTC6C3Lp0+jdOqcyYiKT4biMZ327HzBVmNJ5fAg=="
+  "signature": "Y6d9288AD8vrLYAGjxdgMbm6TKIhJ7ES1rDioBwA0kp0D0+MHzh4J13CW9exJnOTrdB2M5zgi/pU3hx32yxPCw=="
 }
