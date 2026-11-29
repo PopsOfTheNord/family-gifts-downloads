@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "channel": "beta",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "minSupportedVersion": "0.1.0",
   "notes": [],
-  "updatedAt": "2026-11-28T21:12:06Z",
+  "updatedAt": "2026-11-29T01:55:46Z",
   "repo": "PopsOfTheNord/family-gifts-downloads",
   "statsEndpoint": "",
   "downloads": [
@@ -14,12 +14,12 @@
       "title": "Android Phone / Tablet",
       "subtitle": "Direct install APK (Android 7+)",
       "badge": "APK",
-      "filename": "Family-Gifts-0.1.6-android-arm64.apk",
-      "version": "0.1.6",
-      "sizeBytes": 40757065,
+      "filename": "Family-Gifts-0.1.7-android-arm64.apk",
+      "version": "0.1.7",
+      "sizeBytes": 40773449,
       "sizeLabel": "38.9 MB",
-      "sha256": "57989978ae2241213fac3d6418127751fe042ba9e483faec510ccf8eed742112",
-      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-android-arm64.apk"
+      "sha256": "c8018d5b522e415835959b187dd46d710853cd49c698be7d62fd7702e1f48534",
+      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.7/Family-Gifts-0.1.7-android-arm64.apk"
     },
     {
       "id": "windows-exe",
@@ -27,12 +27,12 @@
       "title": "Windows PC",
       "subtitle": "Windows 10 / 11 installer (64-bit)",
       "badge": "EXE",
-      "filename": "Family-Gifts-0.1.6-windows-x64-setup.exe",
-      "version": "0.1.6",
-      "sizeBytes": 7430794,
+      "filename": "Family-Gifts-0.1.7-windows-x64-setup.exe",
+      "version": "0.1.7",
+      "sizeBytes": 7430310,
       "sizeLabel": "7.1 MB",
-      "sha256": "ae9aebd048deebbe1aab2d02328ed3841b72853c25074d69c6384a49b4eedfdf",
-      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-windows-x64-setup.exe"
+      "sha256": "622b2f303fc14dbf5d8764981c185271c83e93cbbac53695039663b5410212f7",
+      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.7/Family-Gifts-0.1.7-windows-x64-setup.exe"
     },
     {
       "id": "linux-deb",
@@ -40,12 +40,12 @@
       "title": "Linux (Ubuntu / Debian)",
       "subtitle": "Native .deb package (64-bit)",
       "badge": "DEB",
-      "filename": "Family-Gifts-0.1.6-linux-amd64.deb",
-      "version": "0.1.6",
-      "sizeBytes": 14974774,
+      "filename": "Family-Gifts-0.1.7-linux-amd64.deb",
+      "version": "0.1.7",
+      "sizeBytes": 14978052,
       "sizeLabel": "14.3 MB",
-      "sha256": "50feb9cfa90724c75195d51126ad12fe3073b03a4698170cc6a550fd5ceb3e9e",
-      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-linux-amd64.deb"
+      "sha256": "13f1b6a13bbd8304087506b9554b0e670c9a282aa4387fe124061982bd91c7cc",
+      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.7/Family-Gifts-0.1.7-linux-amd64.deb"
     },
     {
       "id": "linux-appimage",
@@ -53,13 +53,13 @@
       "title": "Linux (Universal AppImage)",
       "subtitle": "Portable executable for most distros (64-bit)",
       "badge": "AppImage",
-      "filename": "Family-Gifts-0.1.6-linux-amd64.AppImage",
-      "version": "0.1.6",
-      "sizeBytes": 97516024,
+      "filename": "Family-Gifts-0.1.7-linux-amd64.AppImage",
+      "version": "0.1.7",
+      "sizeBytes": 97524216,
       "sizeLabel": "93.0 MB",
-      "sha256": "00481c95e895c4cdf53d2e3a4c37a3e34c2839d447e8e1c3a5720996a6e4fc7b",
-      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.6/Family-Gifts-0.1.6-linux-amd64.AppImage"
+      "sha256": "6011e12e79507f4950ebf7a950dae51ecf2f25397cc13c15ff956a8d1be7db55",
+      "url": "https://github.com/PopsOfTheNord/family-gifts-downloads/releases/download/v0.1.7/Family-Gifts-0.1.7-linux-amd64.AppImage"
     }
   ],
-  "signature": "TJ3AnGd7bMY4Zrgmy6miAZpjA4xfWJUfLaHRZcXu4sK0kA2a2ekxBsbd6oK4cREGBynR2yuOBmpg63rufbC4Bg=="
+  "signature": "F5EYUA5+skLCYI7zskpPFlspz4JggvzvA7gT6yTsPAocKPSARHCNFBF4BSWbwB6SQtfu6HVFdOSOcJbQ8YfRAg=="
 }
